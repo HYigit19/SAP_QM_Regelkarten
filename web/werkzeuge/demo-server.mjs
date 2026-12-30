@@ -92,7 +92,7 @@ Object.assign(T, {
   MCH1: { t: 'Charge', f: [MATF, CHF, ['LVORM', 'Löschvormerkung', 0, 'CHAR', 1], ['ERSDA', 'Angelegt am', 0, 'DATS', 8], ['HSDAT', 'Herstelldatum', 0, 'DATS', 8], ['VFDAT', 'Verfallsdatum / MHD', 0, 'DATS', 8], ['QNDAT', 'Nächstes Prüfdatum', 0, 'DATS', 8], ['LIFNR', 'Lieferant', 0, 'CHAR', 10, 0, 'ALPHA'], ['LICHA', 'Lieferantencharge', 0, 'CHAR', 15], ['ZUSTD', 'Charge nicht frei', 0, 'CHAR', 1]], r: [] },
   MCHA: { t: 'Charge im Werk', f: [MATF, ['WERKS', 'Werk', 1, 'CHAR', 4], CHF, ['LVORM', 'Löschvormerkung', 0, 'CHAR', 1], ['ERSDA', 'Angelegt am', 0, 'DATS', 8], ['HSDAT', 'Herstelldatum', 0, 'DATS', 8], ['VFDAT', 'Verfallsdatum / MHD', 0, 'DATS', 8], ['QNDAT', 'Nächstes Prüfdatum', 0, 'DATS', 8], ['LIFNR', 'Lieferant', 0, 'CHAR', 10, 0, 'ALPHA'], ['LICHA', 'Lieferantencharge', 0, 'CHAR', 15], ['ZUSTD', 'Charge nicht frei', 0, 'CHAR', 1]], r: [] },
   MCHB: { t: 'Chargenbestand', f: [MATF, ['WERKS', 'Werk', 1, 'CHAR', 4], ['LGORT', 'Lagerort', 1, 'CHAR', 4], CHF, ['CLABS', 'Frei verwendbar', 0, 'QUAN', 13, 3], ['CINSM', 'In Qualitätsprüfung', 0, 'QUAN', 13, 3], ['CSPEM', 'Gesperrt', 0, 'QUAN', 13, 3]], r: [] },
-  CHVW: { t: 'Chargenverwendungsnachweis', f: [['XZUGA', 'Zugang', 1, 'CHAR', 1], ['WERKS', 'Werk', 1, 'CHAR', 4], MATF, CHF, ['AUFNR', 'Auftrag', 1, 'CHAR', 12, 0, 'ALPHA'], ['EBELN', 'Einkaufsbeleg', 1, 'CHAR', 10], ['VBELN', 'Lieferung', 0, 'CHAR', 10, 0, 'ALPHA'], ['MBLNR', 'Materialbeleg', 1, 'CHAR', 10], ['BUDAT', 'Buchungsdatum', 0, 'DATS', 8], ['BWART', 'Bewegungsart', 0, 'CHAR', 3], ['MENGE', 'Menge', 0, 'QUAN', 13, 3], ['MEINS', 'Mengeneinheit', 0, 'UNIT', 3], ['LIFNR', 'Lieferant', 0, 'CHAR', 10, 0, 'ALPHA'], ['KUNNR', 'Kunde', 0, 'CHAR', 10, 0, 'ALPHA']], r: [] },
+  CHVW: { t: 'Chargenverwendungsnachweis', f: [['XZUGA', 'Zugang zum Auftrag', 1, 'CHAR', 1], ['SHKZG', 'Soll/Haben', 0, 'CHAR', 1], ['WERKS', 'Werk', 1, 'CHAR', 4], MATF, CHF, ['AUFNR', 'Auftrag', 1, 'CHAR', 12, 0, 'ALPHA'], ['EBELN', 'Einkaufsbeleg', 1, 'CHAR', 10], ['VBELN', 'Lieferung', 0, 'CHAR', 10, 0, 'ALPHA'], ['MBLNR', 'Materialbeleg', 1, 'CHAR', 10], ['BUDAT', 'Buchungsdatum', 0, 'DATS', 8], ['BWART', 'Bewegungsart', 0, 'CHAR', 3], ['MENGE', 'Menge', 0, 'QUAN', 13, 3], ['MEINS', 'Mengeneinheit', 0, 'UNIT', 3], ['LIFNR', 'Lieferant', 0, 'CHAR', 10, 0, 'ALPHA'], ['KUNNR', 'Kunde', 0, 'CHAR', 10, 0, 'ALPHA']], r: [] },
   QDQL: { t: 'Qualitätslage', f: [['WERKS', 'Werk', 1, 'CHAR', 4], MATF, ['PLNTY', 'Plantyp', 1, 'CHAR', 1], ['PLNNR', 'Plangruppe', 1, 'CHAR', 8], ['ZAEHLERQL', 'Zähler', 1, 'NUMC', 8], ['LIFNR', 'Lieferant', 0, 'CHAR', 10, 0, 'ALPHA'], ['KUNNR', 'Kunde', 0, 'CHAR', 10, 0, 'ALPHA'], ['PRUEFART', 'Prüfart', 0, 'CHAR', 8], ['VORNR', 'Vorgang', 0, 'CHAR', 4], ['MERKNR', 'Merkmal', 0, 'NUMC', 4], ['PRUEFLOS', 'Letztes Prüflos mit VE', 0, 'NUMC', 12, 0, 'ALPHA'], ['BWLOS', 'Bewertung des Loses', 0, 'CHAR', 1], ['DYNREGEL', 'Dynamisierungsregel', 0, 'CHAR', 3], ['PRSTUFENAE', 'Nächste Prüfstufe', 0, 'NUMC', 4], ['ANZLOSEOVE', 'Lose ohne VE', 0, 'INT4', 10], ['ANZPRAEN', 'Prüfungen seit Stufenwechsel', 0, 'INT4', 10], ['ANZNIOAEN', 'Rückweisungen seit Stufenwechsel', 0, 'INT4', 10], ['DATLPRUEF', 'Letzte Prüfung', 0, 'DATS', 8], ['RESDATUM', 'Reset-Datum', 0, 'DATS', 8], ['DELDATUM', 'Löschdatum', 0, 'DATS', 8]], r: [] },
   QDPS: { t: 'Prüfstufe der Dynamisierungsregel', f: [['DYNREGEL', 'Dynamisierungsregel', 1, 'CHAR', 3], ['PRSTUFE', 'Prüfstufe', 1, 'NUMC', 4], ['PRSCHAERFE', 'Prüfschärfe', 0, 'NUMC', 3], ['KZSKIP', 'Skip-Stufe', 0, 'CHAR', 1], ['ANZPRRED', 'Prüfungen bis zur Lockerung', 0, 'INT4', 10], ['ANZRWVER', 'Rückweisungen bis zur Verschärfung', 0, 'INT4', 10], ['REDSTUFE', 'Neue Stufe bei i. O.', 0, 'NUMC', 4], ['VERSTUFE', 'Neue Stufe bei n. i. O.', 0, 'NUMC', 4], ['MAXSKIPDR', 'Maximale Skipdauer', 0, 'INT4', 10]], r: [] },
   QDPST: { t: 'Text der Prüfstufe', f: [['DYNREGEL', 'Dynamisierungsregel', 1, 'CHAR', 3], ['PRSTUFE', 'Prüfstufe', 1, 'NUMC', 4], ['SPRACHE', 'Sprache', 1, 'LANG', 1], ['KURZTEXT', 'Kurztext', 0, 'CHAR', 40]], r: [] },
@@ -112,7 +112,7 @@ const rolle = (i) => (i < 5 ? 'R' : i < 10 ? 'H' : 'F'), mIdx = new Map(mats.map
 const liefVon = (i) => lief[i % 4][0];
 const CH = mats.map(() => []);
 let beleg = 4900000000, auf = 1000000;
-const chvw = (o) => T.CHVW.r.push({ XZUGA: '', AUFNR: '', EBELN: '', VBELN: '', LIFNR: '', KUNNR: '', MEINS: 'ST', MBLNR: String(++beleg), ...o });
+const chvw = (o) => T.CHVW.r.push({ XZUGA: '', SHKZG: 'H', AUFNR: '', EBELN: '', VBELN: '', LIFNR: '', KUNNR: '', MEINS: 'ST', MBLNR: String(++beleg), ...o });
 mats.forEach((m, i) => {
   for (let k = 0; k < 6; k++) {
     const c = `${rolle(i)}${pad(i, 2)}${pad(k + 1, 3)}`, back = 30 + k * 55 + (i % 5) * 9, werk = i % 4 === 3 ? '1710' : '1010', roh = rolle(i) === 'R';
@@ -121,7 +121,7 @@ mats.forEach((m, i) => {
     T.MCH1.r.push(b); T.MCHA.r.push({ ...b, WERKS: werk }); CH[i].push({ ...b, WERKS: werk, back });
     const rest = (i + k) % 4 === 0 ? 0 : 40 + ((i * 7 + k * 13) % 300);
     T.MCHB.r.push({ MATNR: m, WERKS: werk, LGORT: '0001', CHARG: c, CLABS: rest, CINSM: (i + k) % 6 === 0 ? 25 : 0, CSPEM: b.ZUSTD ? 10 : 0 });
-    if (roh) chvw({ XZUGA: 'X', WERKS: werk, MATNR: m, CHARG: c, EBELN: String(4500000000 + i * 10 + k), BUDAT: day(back), BWART: '101', MENGE: 500, LIFNR: b.LIFNR });
+    if (roh) chvw({ SHKZG: 'S', WERKS: werk, MATNR: m, CHARG: c, EBELN: String(4500000000 + i * 10 + k), BUDAT: day(back), BWART: '101', MENGE: 500, LIFNR: b.LIFNR });
   }
 });
 // Fertigung: Halbfabrikat aus zwei Rohstoffchargen, Fertigerzeugnis aus ein bis zwei Halbfabrikaten, danach Lieferung
@@ -129,8 +129,8 @@ mats.forEach((m, i) => {
   if (rolle(i) === 'R') return;
   CH[i].forEach((b, k) => {
     const a = pad(++auf, 12), quellen = rolle(i) === 'H' ? [CH[(i + k) % 5][k], CH[(i + k + 2) % 5][(k + 1) % 6]] : [CH[5 + ((i + k) % 5)][k], ...(k % 2 ? [CH[5 + ((i + k + 1) % 5)][(k + 2) % 6]] : [])];
-    quellen.forEach((q) => chvw({ WERKS: q.WERKS, MATNR: q.MATNR, CHARG: q.CHARG, AUFNR: a, BUDAT: day(b.back + 1), BWART: '261', MENGE: 60 + k * 10 }));
-    chvw({ XZUGA: 'X', WERKS: b.WERKS, MATNR: m, CHARG: b.CHARG, AUFNR: a, BUDAT: day(b.back), BWART: '101', MENGE: 120 + k * 20 });
+    quellen.forEach((q) => chvw({ XZUGA: 'X', WERKS: q.WERKS, MATNR: q.MATNR, CHARG: q.CHARG, AUFNR: a, BUDAT: day(b.back + 1), BWART: '261', MENGE: 60 + k * 10 }));
+    chvw({ SHKZG: 'S', WERKS: b.WERKS, MATNR: m, CHARG: b.CHARG, AUFNR: a, BUDAT: day(b.back), BWART: '101', MENGE: 120 + k * 20 });
     if (rolle(i) === 'F' && k < 5) [0, 1].slice(0, 1 + (k % 2)).forEach((n) => chvw({ WERKS: b.WERKS, MATNR: m, CHARG: b.CHARG, VBELN: pad(80000000 + i * 20 + k * 2 + n, 10), BUDAT: day(Math.max(b.back - 6 - n * 4, 0)), BWART: '601', MENGE: 40 + n * 20, KUNNR: kunden[(i + k + n) % 3][0] }));
   });
 });

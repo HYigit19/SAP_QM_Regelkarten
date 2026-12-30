@@ -5,7 +5,9 @@ Webanwendung für SAP QM: Messwerte je Merkmal als Regelkarte mit Prozessfähigk
 ## Stand
 
 - Weboberfläche und ABAP-Objekte sind fertig und gegen Beispieldaten geprüft (Demo-Server, siehe unten).
-- **In SAP noch nicht installiert und nicht getestet.** Feldnamen und Auswertungen müssen am echten System bestätigt werden.
+- **In SAP installiert** (S/4HANA 2023, Paket `$TMP`, Transaktion `ZQM_SPC`) und am 30.12.2026 gegen echte Daten geöffnet.
+- Gelaufen: Merkmalsliste und Regelkarte mit Toleranzen aus dem Prüflos, ohne Fehlermeldung.
+- Noch nicht bestätigt: Lange Reihen (im Testsystem höchstens 3 Prüflose je Merkmal) und der Abgleich der Werte mit der Ergebnisanzeige in SAP.
 
 ## Ansichten
 

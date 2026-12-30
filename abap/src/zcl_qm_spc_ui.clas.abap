@@ -453,6 +453,10 @@ CLASS zcl_qm_spc_ui IMPLEMENTATION.
     n( `}` ).
     n( `` ).
     n( `/* ---------- Regelkarten und Prozessfähigkeit ---------- */` ).
+    a( `// Ein Sollwert 0 zählt nur, wenn er zwischen den Toleranzgrenzen liegt; sonst ist er im Prüfplan nicht gepfle` ).
+    n( `gt` ).
+    a( `const sollwert = (s, ob, un) => (s ? s : (ob != null || un != null) && (un == null || un <= 0) && (ob == null ` ).
+    n( `|| ob >= 0) ? 0 : null);` ).
     n( `const S = { ab: D.plus(-730), liste: null };` ).
     n( `const NS = 'http://www.w3.org/2000/svg';` ).
     a( `const sv = (tag, attrs, ...kids) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object` ).
@@ -580,9 +584,9 @@ CLASS zcl_qm_spc_ui IMPLEMENTATION.
     n( `    r.reverse();` ).
     a( `    const p = r.map((x) => ({ los: x[0], datum: D.iso(x[1]), mw: Number(x[2]), bew: x[3], varianz: voll ? Numb` ).
     n( `er(x[4]) || 0 : 0, anz: voll ? Number(x[5]) || 0 : 0 })), z = r[r.length - 1];` ).
-    a( `    const spez = voll ? { soll: Number(z[6]) || (z[9] || z[10] ? Number(z[6]) : null), ob: z[9] ? Number(z[7])` ).
-    a( ` : null, un: z[10] ? Number(z[8]) : null, einh: z[11] || '', st: Math.min(Number(z[12]) || 2, 4) } : { soll: n` ).
-    n( `ull, ob: null, un: null, einh: '', st: 2 };` ).
+    a( `    const spez = voll ? { soll: sollwert(Number(z[6]), z[9] ? Number(z[7]) : null, z[10] ? Number(z[8]) : null` ).
+    a( `), ob: z[9] ? Number(z[7]) : null, un: z[10] ? Number(z[8]) : null, einh: z[11] || '', st: Math.min(Number(z[1` ).
+    n( `2]) || 2, 4) } : { soll: null, ob: null, un: null, einh: '', st: 2 };` ).
     a( `    const fz = (v) => nf(Math.min(spez.st + 1, 5)).format(v), k = rechne(p, spez), auff = p.filter((x) => x.au` ).
     n( `ff);` ).
     a( `    return [h('div', { class: 'sum' }, tile('Prüflose', num(k.n), k.n < 20 ? 'wenig Daten: Kennwerte mit Vorsi` ).
